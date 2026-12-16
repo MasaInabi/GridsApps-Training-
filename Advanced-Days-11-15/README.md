@@ -1,3 +1,5 @@
-# Grids Apps Advanced Training — Days 11–15
+# Workbook 09 - Containerized Support Queue
 
-HTML, CSS, JavaScript, Node.js 24, SQLite, Docker Compose, GitHub Actions.
+Node.js, SQLite, Docker Compose and GitHub Actions.
+
+See the [runbook and deployment checklist](docs/day-13.md).
