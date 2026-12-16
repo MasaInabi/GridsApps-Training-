@@ -36,9 +36,9 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          for step in "composer install --no-interaction --prefer-dist" "vendor/bin/phpunit"; do
+          for step in "composer install --no-interaction --prefer-dist" "php artisan migrate --force" "vendor/bin/phpunit"; do
             if ! bash -c "$step" 2>&1 | tee /tmp/laravel-ci.log; then
-              message=$(tail -25 /tmp/laravel-ci.log | sed ':a;N;$!ba;s/\n/%0A/g')
+              message=$(head -28 /tmp/laravel-ci.log | sed ':a;N;$!ba;s/\n/%0A/g')
               echo "::error title=$step::$message"
               exit 1
             fi

@@ -9,7 +9,6 @@ final class OperationsTest extends TestCase
     public function test_token_validation_and_atomic_stock_reservation(): void
     {
         $this->assertSame('operations_test', DB::connection()->getDatabaseName());
-        $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
         config(['operations.token' => 'test-operations-token-only', 'queue.default' => 'sync']);
         $customer = DB::table('customers')->insertGetId(['name' => 'Cedar']);
         $order = DB::table('orders')->insertGetId(['customer_id' => $customer]);
