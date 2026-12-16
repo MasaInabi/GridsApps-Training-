@@ -1,0 +1,36 @@
+name: Workbook 04 Laravel
+on:
+  pull_request:
+  push:
+    branches: [masa/workbook-04-laravel]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: operations_test
+          POSTGRES_USER: operations
+          POSTGRES_PASSWORD: ci-only
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U operations -d operations_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_DATABASE: operations_test
+      DB_USERNAME: operations
+      DB_PASSWORD: ci-only
+    defaults:
+      run:
+        working-directory: Workbook-04-Laravel-Operations
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, mbstring
+      - run: composer install --no-interaction --prefer-dist
+      - run: vendor/bin/phpunit
