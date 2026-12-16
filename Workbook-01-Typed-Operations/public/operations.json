@@ -1,0 +1,5 @@
+{
+  "customers": [{"id":"c1","name":"Cedar Studio","email":"studio@example.test"},{"id":"c2","name":"Atlas Supply","email":"atlas@example.test"}],
+  "orders": [{"id":"o1","customerId":"c1","total":320,"status":"processing"},{"id":"o2","customerId":"c2","total":180,"status":"fulfilled"}],
+  "activity": [{"id":"a1","label":"Atlas Supply order fulfilled"},{"id":"a2","label":"Cedar Studio joined the workspace"}]
+}
