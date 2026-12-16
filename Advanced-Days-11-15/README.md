@@ -1,3 +1,5 @@
-# Grids Apps Advanced Training — Days 11–15
+# Workbook 08 - Test Pyramid for Support Queue
 
-HTML, CSS, JavaScript, Node.js 24, SQLite, Docker Compose, GitHub Actions.
+Node.js, SQLite, Node Test Runner, Playwright and GitHub Actions.
+
+See [verification and risk coverage](docs/day-12.md).
