@@ -17,3 +17,11 @@ Add an accessible ticket-title search. Preserve owner isolation and status filte
 The search is derived from the current ticket list and combines with the server-side status filter. Titles are still inserted with textContent. The diff is limited to the browser and its end-to-end test. Empty results and case-insensitive matching are included in that test.
 
 This is a representative issue. The official company issue and human review still need company input.
+
+## Self-review
+
+- Scope reviewed: search only, with no route or storage changes.
+- Decisions retained: trim and normalize comparisons, keep the server status filter, and render public-facing text through textContent.
+- Agent contribution: proposed the client-side filter and implemented the UI and regression case. Human review and any manual corrections are pending.
+- Risks reduced: stale results from competing search requests and accidental changes to owner authorization.
+- Verified through GitHub Actions on the corresponding Day 14 project. This workbook branch reruns the verification.

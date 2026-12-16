@@ -2,7 +2,7 @@ name: Advanced Testing
 on:
   pull_request:
   push:
-    branches: ['masa/advanced-day-12', 'masa/advanced-day-13', 'masa/advanced-day-14']
+    branches: ['masa/advanced-day-12', 'masa/advanced-day-13', 'masa/advanced-day-14', 'masa/workbook-10-agent-workflow']
 permissions:
   contents: read
 jobs:

@@ -1,3 +1,5 @@
-# Grids Apps Advanced Training — Days 11–15
+# Workbook 10 - Agent-Assisted Ticket Search
 
-HTML, CSS, JavaScript, Node.js 24, SQLite, Docker Compose, GitHub Actions.
+Node.js, JavaScript, SQLite, Playwright and GitHub Actions.
+
+See the [issue scope, prompt, implementation notes and review](docs/day-14.md).
