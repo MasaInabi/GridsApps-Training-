@@ -32,5 +32,14 @@ jobs:
         with:
           php-version: '8.4'
           extensions: pdo_pgsql, mbstring
-      - run: composer install --no-interaction --prefer-dist
-      - run: vendor/bin/phpunit
+      - name: Install and run Laravel feature tests
+        shell: bash
+        run: |
+          set -o pipefail
+          for step in "composer install --no-interaction --prefer-dist" "vendor/bin/phpunit"; do
+            if ! bash -c "$step" 2>&1 | tee /tmp/laravel-ci.log; then
+              message=$(tail -25 /tmp/laravel-ci.log | sed ':a;N;$!ba;s/\n/%0A/g')
+              echo "::error title=$step::$message"
+              exit 1
+            fi
+          done
