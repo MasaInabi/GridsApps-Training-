@@ -1,0 +1,16 @@
+services:
+  support:
+    build: .
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      TICKET_ACCOUNTS: ${TICKET_ACCOUNTS:?Set TICKET_ACCOUNTS as a JSON object}
+    volumes:
+      - support-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+volumes:
+  support-data:

@@ -1,0 +1,30 @@
+name: Advanced Days 11–15
+on:
+  pull_request:
+  push:
+    branches: ['masa/advanced-days-11-15']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Advanced-Days-11-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run check
+      - run: npm test
+      - name: Build and smoke test Compose
+        run: |
+          export TICKET_ACCOUNTS='{"ci":"ephemeral-ci-token-only"}'
+          docker compose up --build --wait --wait-timeout 60
+          curl --fail --silent http://127.0.0.1:3000/
+      - name: Stop Compose
+        if: always()
+        run: |
+          export TICKET_ACCOUNTS='{"ci":"ephemeral-ci-token-only"}'
+          docker compose down -v
