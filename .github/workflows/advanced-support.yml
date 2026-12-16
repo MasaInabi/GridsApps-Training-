@@ -2,7 +2,7 @@ name: Advanced Days 11–15
 on:
   pull_request:
   push:
-    branches: ['masa/advanced-days-11-15']
+    branches: ['masa/advanced-day-13', 'masa/advanced-day-14']
 permissions:
   contents: read
 jobs:
