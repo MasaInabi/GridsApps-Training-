@@ -19,10 +19,10 @@ jobs:
           docker run -d --name workbook-postgres --env POSTGRES_PASSWORD=ci-only postgres:18-alpine
           trap 'docker rm -f workbook-postgres >/dev/null' EXIT
           for tries in {1..30}; do
-            docker exec workbook-postgres pg_isready -U postgres && break
+            docker exec workbook-postgres pg_isready -h 127.0.0.1 -U postgres && break
             sleep 1
           done
-          run_sql() { docker exec -i workbook-postgres psql -U postgres -v ON_ERROR_STOP=1 < "$1"; }
+          run_sql() { docker exec -i workbook-postgres psql -U postgres -v ON_ERROR_STOP=1 < "$1" 2>/tmp/psql-error || { echo "::error title=$1::$(tr '\n' ' ' < /tmp/psql-error)"; return 1; }; }
           run_sql 001_schema.sql
           run_sql seed.sql
           run_sql plans.sql > before-plans.txt
