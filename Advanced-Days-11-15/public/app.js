@@ -23,24 +23,30 @@ async function refresh() {
   list.replaceChildren(...tickets.map(ticket => {
     const row = document.createElement('li')
     const label = document.createElement('span')
+    label.className = 'ticket-title'
     label.textContent = ticket.title
     const status = document.createElement('span')
+    status.className = 'ticket-state'
+    status.dataset.state = ticket.status
     status.textContent = ticket.status
     row.append(label, status)
     if (ticket.status === 'open') {
       const close = document.createElement('button')
       close.type = 'button'
+      close.className = 'button-secondary'
       close.textContent = 'Close ticket'
-      close.addEventListener('click', () => perform(async () => {
-        await api(`/${ticket.id}`, { method: 'PATCH' })
-        await refresh()
-        filter.focus()
-      }))
+      close.addEventListener('click', async () => {
+        const updated = await perform(async () => {
+          await api(`/${ticket.id}`, { method: 'PATCH' })
+          await refresh()
+        })
+        if (updated) filter.focus()
+      })
       row.append(close)
     }
     return row
   }))
-  message.textContent = tickets.length ? `${tickets.length} ticket(s)` : 'No tickets to show.'
+  message.textContent = tickets.length ? `${tickets.length} ${tickets.length === 1 ? 'ticket' : 'tickets'} shown` : 'No tickets to show.'
 }
 
 async function perform(action) {
@@ -49,8 +55,13 @@ async function perform(action) {
   const controls = [...document.querySelectorAll('button, select')]
   controls.forEach(control => { control.disabled = true })
   message.textContent = 'Loading…'
-  try { await action() }
-  catch (error) { message.textContent = error.message }
+  try {
+    await action()
+    return true
+  } catch (error) {
+    message.textContent = error.message
+    return false
+  }
   finally {
     controls.forEach(control => { control.disabled = false })
     busy = false

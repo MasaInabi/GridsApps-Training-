@@ -8,20 +8,32 @@
 <script type="module" src="/app.js"></script>
 </head>
 <body>
+<div class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>Grids Apps</div></div>
 <main>
-  <header><h1>Support Queue</h1></header>
-  <form id="login">
-    <label>Access token <input id="token" type="password" required autocomplete="off"></label>
+  <header class="hero">
+    <div>
+      <h1>Support Queue</h1>
+      <p>Create, track, and close support tickets in one workspace.</p>
+    </div>
+  </header>
+  <form id="login" class="panel">
+    <label>Access token <input id="token" type="password" required autocomplete="off" placeholder="Enter your access token"></label>
     <button>Open queue</button>
   </form>
   <section id="queue" hidden aria-label="Ticket queue">
-    <form id="new-ticket">
-      <label>Ticket title <input id="title" required minlength="3" maxlength="120"></label>
+    <form id="new-ticket" class="panel">
+      <label>Ticket title <input id="title" required minlength="3" maxlength="120" placeholder="Enter a short title"></label>
       <button>Create ticket</button>
     </form>
-    <label for="filter">Status</label>
-    <select id="filter"><option value="all">All</option><option value="open">Open</option><option value="closed">Closed</option></select>
-    <ul id="tickets"></ul>
+    <div class="panel ticket-panel">
+      <div class="ticket-header">
+        <h2>Tickets</h2>
+        <div class="filter"><label for="filter">Status</label>
+          <select id="filter"><option value="all">All</option><option value="open">Open</option><option value="closed">Closed</option></select>
+        </div>
+      </div>
+      <ul id="tickets"></ul>
+    </div>
   </section>
   <p id="message" role="status" aria-live="polite"></p>
 </main>
