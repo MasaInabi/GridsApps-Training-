@@ -101,6 +101,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .ticket-header, .filter, li { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
 .ticket-header { justify-content: space-between; }
 .filter label { color: var(--muted); }
+.filter input { width: min(15rem, 100%); margin-top: 0; }
 ul { list-style: none; padding: 0; margin: .8rem 0 0; }
 ul:empty { margin: 0; }
 li { padding: .85rem 0; border-top: 1px solid var(--border); }

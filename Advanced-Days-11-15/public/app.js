@@ -3,10 +3,12 @@ const login = get('#login')
 const queue = get('#queue')
 const title = get('#title')
 const filter = get('#filter')
+const search = get('#search')
 const list = get('#tickets')
 const message = get('#message')
 let token = ''
 let busy = false
+let tickets = []
 
 async function api(path, options = {}) {
   const response = await fetch(`/api/tickets${path}`, {
@@ -18,9 +20,10 @@ async function api(path, options = {}) {
   return result
 }
 
-async function refresh() {
-  const tickets = await api(`?status=${encodeURIComponent(filter.value)}`)
-  list.replaceChildren(...tickets.map(ticket => {
+function renderTickets() {
+  const query = search.value.trim().toLowerCase()
+  const visible = tickets.filter(ticket => ticket.title.toLowerCase().includes(query))
+  list.replaceChildren(...visible.map(ticket => {
     const row = document.createElement('li')
     const label = document.createElement('span')
     label.className = 'ticket-title'
@@ -46,7 +49,12 @@ async function refresh() {
     }
     return row
   }))
-  message.textContent = tickets.length ? `${tickets.length} ${tickets.length === 1 ? 'ticket' : 'tickets'} shown` : 'No tickets to show.'
+  message.textContent = visible.length ? `${visible.length} ${visible.length === 1 ? 'ticket' : 'tickets'} shown` : 'No tickets to show.'
+}
+
+async function refresh() {
+  tickets = await api(`?status=${encodeURIComponent(filter.value)}`)
+  renderTickets()
 }
 
 async function perform(action) {
@@ -87,8 +95,10 @@ get('#new-ticket').addEventListener('submit', event => {
     await api('', { method: 'POST', body: JSON.stringify({ title: title.value }) })
     title.value = ''
     filter.value = 'all'
+    search.value = ''
     await refresh()
     title.focus()
   })
 })
 filter.addEventListener('change', () => perform(refresh))
+search.addEventListener('input', renderTickets)
