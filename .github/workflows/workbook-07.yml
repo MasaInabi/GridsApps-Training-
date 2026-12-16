@@ -1,0 +1,37 @@
+name: Workbook 07 PostgreSQL
+on:
+  pull_request:
+  push:
+    branches: [masa/workbook-07-postgresql]
+permissions:
+  contents: read
+jobs:
+  plans:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Workbook-07-Postgres-Orders
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PostgreSQL plans and invariant checks
+        shell: bash
+        run: |
+          docker run -d --name workbook-postgres --env POSTGRES_PASSWORD=ci-only postgres:18-alpine
+          trap 'docker rm -f workbook-postgres >/dev/null' EXIT
+          for tries in {1..30}; do
+            docker exec workbook-postgres pg_isready -U postgres && break
+            sleep 1
+          done
+          run_sql() { docker exec -i workbook-postgres psql -U postgres -v ON_ERROR_STOP=1 < "$1"; }
+          run_sql 001_schema.sql
+          run_sql seed.sql
+          run_sql plans.sql > before-plans.txt
+          run_sql 002_indexes.sql
+          run_sql plans.sql > after-plans.txt
+          run_sql reserve.sql
+          run_sql verify.sql
+          cat before-plans.txt after-plans.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: postgres-query-plans
+          path: Workbook-07-Postgres-Orders/*-plans.txt
