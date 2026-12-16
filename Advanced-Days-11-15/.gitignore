@@ -3,3 +3,9 @@ data/
 *.sqlite-shm
 *.sqlite-wal
 .env
+
+node_modules/
+playwright-report/
+test-results/
+coverage.txt
+.npm-tmp/

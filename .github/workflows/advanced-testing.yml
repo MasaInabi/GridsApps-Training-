@@ -1,0 +1,33 @@
+name: Advanced Testing
+on:
+  pull_request:
+  push:
+    branches: ['masa/advanced-day-12', 'masa/advanced-day-13', 'masa/advanced-day-14']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Advanced-Days-11-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm run check
+      - name: Run unit and integration tests with coverage
+        shell: bash
+        run: npm run coverage | tee coverage.txt
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-evidence
+          path: |
+            Advanced-Days-11-15/coverage.txt
+            Advanced-Days-11-15/playwright-report/
+            Advanced-Days-11-15/test-results/
