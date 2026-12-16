@@ -13,3 +13,5 @@ The reducer owns the validated operation data and request status. The form uses 
 ## Assumptions
 
 The demo uses bundled, fictional operation data. Customer additions are session-only. Values are displayed in USD.
+
+The dashboard screenshot is available as a workflow artifact under [Workbook 01 Dashboard](https://github.com/MasaInabi/GridsApps-Training-/actions/workflows/workbook-01.yml).
