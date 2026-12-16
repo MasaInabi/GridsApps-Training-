@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Queue</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Support Queue</h1></header>
+  <form id="login">
+    <label>Access token <input id="token" type="password" required autocomplete="off"></label>
+    <button>Open queue</button>
+  </form>
+  <section id="queue" hidden aria-label="Ticket queue">
+    <form id="new-ticket">
+      <label>Ticket title <input id="title" required minlength="3" maxlength="120"></label>
+      <button>Create ticket</button>
+    </form>
+    <label for="filter">Status</label>
+    <select id="filter"><option value="all">All</option><option value="open">Open</option><option value="closed">Closed</option></select>
+    <ul id="tickets"></ul>
+  </section>
+  <p id="message" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>

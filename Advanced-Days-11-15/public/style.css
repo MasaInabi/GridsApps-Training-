@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef3fb; color: #152440; font: 1rem system-ui, sans-serif; }
+main { margin: 3rem auto; width: min(44rem, calc(100% - 2rem)); background: white; padding: clamp(1rem, 5vw, 3rem); border-radius: 1rem; box-shadow: 0 12px 40px #172f591a; }
+form { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1.5rem; }
+form label { flex: 1 1 15rem; }
+input, select, button { font: inherit; border-radius: .4rem; padding: .55rem .75rem; }
+input, select { border: 1px solid #667893; }
+input { display: block; width: 100%; margin-top: .35rem; }
+button { background: #214b9f; color: white; border: 1px solid #214b9f; cursor: pointer; }
+button:disabled { opacity: .65; }
+:focus-visible { outline: 3px solid #3864b8; outline-offset: 2px; }
+ul { padding: 0; list-style: none; }
+li { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; padding: .8rem 0; border-bottom: 1px solid #dce4f1; }
+li span:first-child { flex: 1 1 12rem; overflow-wrap: anywhere; }
+#message { min-height: 1.5rem; }
